@@ -1,0 +1,58 @@
+2026-12-09 08:30:00 INFO    应用启动 pid=8842 version=2.3.1
+2026-12-09 08:30:01 INFO    加载配置 config/prod.yaml
+2026-12-09 08:30:02 DEBUG   连接池初始化 size=10 idle=10
+2026-12-09 08:31:15 INFO    用户登录 alice 手机 13812345678 来自 IP 192.168.1.105
+2026-12-09 08:31:15 INFO    token 签发成功 ttl=7200s order_id=20261209001
+2026-12-09 08:32:40 WARNING 接口 /api/order/list 响应慢 cost=1.85s
+2026-12-09 08:33:02 INFO    用户 bob 注册成功 email=bob@example.com
+2026-12-09 08:35:11 INFO    商品搜索 keyword=手机壳 result=42
+2026-12-09 08:36:00 INFO    下单成功 order_id=20261209002 amount=299.00
+2026-12-09 08:36:30 ERROR   支付回调验签失败 uid=10023 手机 13998765432 order_id=20261209002
+2026-12-09 08:36:30 INFO    订单回滚 order_id=20261209002
+2026-12-09 08:40:12 DEBUG   缓存命中 key=user:10023
+2026-12-09 08:45:00 INFO    定时任务 report_gen 开始
+2026-12-09 08:45:07 WARNING 上报超时 cost=3.20s target=http://report.internal:8080/collect
+2026-12-09 08:45:08 INFO    定时任务 report_gen 结束
+2026-12-09 09:01:00 INFO    用户登录 carol 手机 13700001111 来自 IP 10.0.3.24
+2026-12-09 09:01:01 INFO    token 签发成功 ttl=7200s order_id=20261209003
+2026-12-09 09:02:33 WARNING 磁盘使用率 82% path=/data/logs
+2026-12-09 09:05:00 INFO    批量导入开始 file=users_2026-12-09.csv rows=1500
+2026-12-09 09:05:44 ERROR   批量导入失败 row=873 手机 13512349876 原因=手机号格式非法
+2026-12-09 09:05:44 INFO    事务回滚 affected=1500
+2026-12-09 09:06:00 ERROR   数据库连接被打满 pool_used=10/10
+2026-12-09 09:06:02 INFO    重试第 1 次
+2026-12-09 09:06:05 ERROR   数据库连接被打满 pool_used=10/10
+2026-12-09 09:06:10 INFO    重试成功
+2026-12-09 09:10:00 DEBUG   GC 回收完成 duration=0.31s
+2026-12-09 09:15:22 INFO    用户 david 登录失败 手机 13600002222 原因=密码错误
+2026-12-09 09:20:00 ERROR   调用下游服务异常 service=pay-gateway
+    at com.example.PayClient.call(PayClient.java:88)
+    Caused by: java.net.SocketTimeoutException: Read timed out
+2026-12-09 09:20:01 INFO    已触发告警 channels=短信,邮件
+2026-12-09 09:30:00 INFO    用户登录 alice 手机 13812345678 来自 IP 192.168.1.105
+2026-12-09 09:40:00 INFO    ===== 健康检查开始 =====
+2026-12-09 09:40:01 INFO    db=OK redis=OK mq=OK
+2026-12-09 09:40:01 WARNING mq 积压 1280 条
+2026-12-09 09:45:00 ERROR   文件上传失败 file=体检报告.zip size=12.7MB err=413
+2026-12-09 09:52:00 INFO    客服工单创建 ticket=QA-20261209-007 手机 15800003333
+2026-12-09 10:00:00 INFO    用户登录 eve 手机 15012345678 来自 IP 172.16.8.9
+2026-12-09 10:00:02 DEBUG   验证码校验通过 手机 15012345678
+2026-12-09 10:05:12 INFO    请求完成 method=GET path=/api/v1/orders?page=1&size=20&status=paid&from=2026-11-01&to=2026-12-09 status=200 cost=0.23s
+2026-12-09 10:06:00 WARNING 分页参数异常 page=0 已重置为 1
+2026-12-09 10:10:00 DEBUG   SQL 执行完成 rows=20 time=0.04s
+2026-12-09 10:15:40 INFO    导出任务开始 task_id=EXP-0910 type=excel
+2026-12-09 10:16:55 INFO    导出任务完成 task_id=EXP-0910 rows=12500 cost=75.2s
+
+2026-12-09 10:20:00 INFO    用户 frank 注册成功 email=frank.wang@corp.example.com
+2026-12-09 10:21:00 WARNING 慢查询 detected SQL: SELECT * FROM orders WHERE status = 'paid' ORDER BY created_at DESC 耗时 2.6s
+2026-12-09 10:25:00 ERROR   短信通道返回失败 手机 13911112222 code=10086 原因=余额不足
+2026-12-09 10:30:00 INFO    用户登出 alice
+2026-12-09 10:35:00 INFO    用户登录 grace 手机 18600007777 来自 IP 192.168.2.33
+2026-12-09 10:40:00 INFO    消息推送成功 手机 18600007777 title=订单发货通知
+2026-12-09 11:00:00 INFO    定时任务 backup 开始 目标=/backup/db_2026-12-09.sql.gz
+2026-12-09 11:02:11 ERROR   备份写入失败 原因=磁盘已满 disk=/backup free=0.2GB
+2026-12-09 11:02:30 WARNING 触发磁盘清理 删除=7 天前临时文件
+2026-12-09 11:03:00 INFO    备份重试 1/3
+2026-12-09 11:03:45 INFO    备份成功 size=1.2GB cost=45.3s
+2026-12-09 11:30:00 INFO    ===== 健康检查结束 =====
+2026-12-09 11:30:01 INFO    应用退出 pid=8842 运行时长=3h0m1s
